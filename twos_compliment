@@ -1,0 +1,69 @@
+import java.lang.Math;
+
+class Driver
+{
+    public static void main(String[] args)
+    {
+        int example = 255;
+        String binary = binaryConversion(example);
+        System.out.println(binary);
+        
+        System.out.println(twosComplimentConversion(binary));
+    }
+
+    public static String binaryConversion(int decNum)
+    {
+        if(decNum < 0)
+        {
+            decNum = Math.abs(decNum);
+        }
+        
+        if (decNum == 0) return "0";
+
+        String answer = "";
+        while (decNum > 0)
+        {
+            answer = (decNum % 2) + answer;
+            decNum = decNum / 2;
+        }
+        return '0' + answer;
+    }
+    
+    public static String twosComplimentConversion(String biNum)
+    {
+        
+        
+        String flipped = "";
+        for (int i = 0; i < biNum.length(); i++)
+        {
+            if (biNum.charAt(i) == '0')
+                flipped += "1";
+            else
+                flipped += "0";
+        }
+    
+        String answer = "";
+        int carry = 1;
+    
+        for (int i = flipped.length() - 1; i >= 0; i--)
+        {
+            if (flipped.charAt(i) == '1' && carry == 1)
+            {
+                answer = "0" + answer;
+                carry = 1;
+            }
+            else if (flipped.charAt(i) == '0' && carry == 1)
+            {
+                answer = "1" + answer;
+                carry = 0;
+            }
+            else
+            {
+                answer = flipped.charAt(i) + answer;
+            }
+        }
+    
+        return answer;
+    }
+
+}
